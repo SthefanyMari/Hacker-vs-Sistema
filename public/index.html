@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacker vs Sistema</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="lobby">
+  <div class="lobby-card">
+    <div class="logo">
+      <h1>⚡ HACKER VS SISTEMA</h1>
+      <p>multiplayer · websocket · tempo real</p>
+    </div>
+
+    <div class="field">
+      <label>Seu nome</label>
+      <input type="text" id="name-input" placeholder="ex: D4rk_H4ck3r" maxlength="20">
+    </div>
+
+    <div>
+      <div class="field" style="margin-bottom:0.4rem">
+        <label>Escolha seu lado</label>
+      </div>
+      <div class="role-picker">
+        <div class="role-btn hacker selected" id="role-hacker" onclick="selectRole('hacker')">
+          <div class="role-icon">💀</div>
+          <div class="role-name">HACKER</div>
+          <div class="role-desc">Invada os nós da rede</div>
+        </div>
+        <div class="role-btn admin" id="role-admin" onclick="selectRole('admin')">
+          <div class="role-icon">🛡️</div>
+          <div class="role-name">ADMIN</div>
+          <div class="role-desc">Proteja e repare a rede</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field" style="margin-bottom:0">
+        <label>Sala</label>
+        <input type="text" id="room-input" placeholder="sala1" maxlength="16">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>IP do servidor</label>
+        <input type="text" id="host-input" placeholder="localhost">
+      </div>
+    </div>
+
+    <div style="height:1rem"></div>
+
+    <button class="btn" id="join-btn" onclick="joinGame()">[ CONECTAR ]</button>
+
+    <div id="lobby-error" style="color:var(--red);font-size:0.7rem;margin-top:0.8rem;text-align:center;display:none"></div>
+
+    <div class="lobby-hints">
+      🔴 Hackers precisam invadir 8 de 12 nós para vencer<br>
+      🟢 Admins precisam proteger a rede por 5 minutos<br>
+      ⚡ Cada nó tem uma tarefa diferente para invadir ou defender
+    </div>
+  </div>
+</div>
+
+<div id="game">
+
+  <div id="start-bar">
+    <span class="start-info" id="start-info">Aguardando jogadores…</span>
+    <button id="start-btn" onclick="startGame()">▶ INICIAR JOGO</button>
+  </div>
+
+  <div class="game-header">
+    <div class="header-left">
+      <div id="my-badge" class="player-badge">—</div>
+      <div>
+        <div class="stats">SALA: <span id="room-label">—</span></div>
+        <div class="stats">PONTOS: <span id="my-score">0</span></div>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="timer-label">Tempo</div>
+      <div class="timer" id="timer">5:00</div>
+    </div>
+    <div class="header-right">
+      <div class="stats">NÓDOS COMPROMETIDOS</div>
+      <div style="margin-top:0.3rem">
+        <span class="hack-count-large" id="hack-count">0</span>
+        <span class="hack-count-total"> / 12</span>
+      </div>
+      <div class="progress-bar-wrap hack-bar-wrap">
+        <div class="progress-bar-fill hacker-fill" id="hack-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-area">
+    <div class="network-area">
+      <div class="network-title">
+        <span>◈</span> MAPA DA REDE
+        <span class="network-title-hint">clique em um nó para agir</span>
+      </div>
+      <div class="network-grid" id="network-grid"></div>
+    </div>
+
+    <div class="sidebar">
+      <div class="panel">
+        <div class="panel-title">◈ Jogadores</div>
+        <div class="player-list" id="player-list"></div>
+      </div>
+      <div class="panel" style="flex:1;display:flex;flex-direction:column">
+        <div class="panel-title">◈ Log de eventos</div>
+        <div class="log-area" id="log-area"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="task-modal">
+  <div class="task-card">
+    <div class="task-modal-title" id="task-modal-title"></div>
+    <div class="task-instruction" id="task-instruction"></div>
+    <div class="task-hint" id="task-hint"></div>
+    <input type="text" id="task-input" placeholder="Digite sua resposta..." autocomplete="off">
+    <div class="task-feedback" id="task-feedback"></div>
+    <div class="task-buttons">
+      <button class="task-btn-cancel" onclick="closeTaskModal()">[ CANCELAR ]</button>
+      <button class="task-btn-confirm" onclick="submitTask()">[ CONFIRMAR ]</button>
+    </div>
+  </div>
+</div>
+
+<div id="win-overlay">
+  <div class="win-title" id="win-title"></div>
+  <div class="win-subtitle" id="win-subtitle"></div>
+  <div class="win-score-grid" id="win-score-grid"></div>
+  <button class="btn-restart" onclick="restartGame()">[ JOGAR NOVAMENTE ]</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
